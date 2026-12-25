@@ -1,0 +1,18 @@
+.heading > span {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  margin-bottom: 1rem;
+  font: 650 .78rem/1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .095em;
+  color: var(--color-primary);
+}
+.heading > span::before {
+  content: '';
+  display: inline-block;
+  width: 1.8rem;
+  height: 2px;
+  background: currentColor;
+}
+.heading h2 { text-wrap: balance; }

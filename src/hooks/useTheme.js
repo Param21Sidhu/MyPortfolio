@@ -1,41 +1,20 @@
-import {useState, useEffect} from 'react';
-
-function getInitialTheme() {
-    try{
-        const savedTheme = localStorage.getItem('theme');
-
-        if(savedTheme === 'dark' || savedTheme === 'light') { 
-            return savedTheme;
-        }
-    } catch (error) {
-        console.error('Error reading theme from localStorage:', error);
-    }
-
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-    return prefersDark ? 'dark' : 'light';
-}
-
-
+import { useState } from 'react'
 
 function useTheme() {
-    const [theme, setTheme] = useState(getInitialTheme);
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme)
 
-    useEffect(() => {
-        document.documentElement.setAttribute('data-theme', theme);
-        try{
-            localStorage.setItem('theme', theme);
-        }catch (error) {
-            console.error('Error saving theme to localStorage:', error);
-        }
-    
-    },[theme]);
-
-    function toggleTheme() {
-        setTheme((prevTheme) =>
-             (prevTheme === 'dark' ? 'light' : 'dark'));
+  function toggleTheme() {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = next
+    setTheme(next)
+    try {
+      localStorage.setItem('theme', next)
+    } catch {
+      // The control still works when the browser blocks persistence.
     }
-    return {theme, toggleTheme};
+  }
+
+  return { theme, toggleTheme }
 }
 
-export default useTheme;
+export default useTheme

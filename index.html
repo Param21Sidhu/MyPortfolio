@@ -3,7 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MyPortfolio</title>
+    <title>Paramveer Singh Sidhu — Software Engineering</title>
+    <meta name="description" content="Portfolio of Paramveer Singh Sidhu, a software engineering student at the University of New Brunswick and co-founder of Cloots. Explore full-stack and embedded systems projects." />
+    <meta property="og:title" content="Paramveer Singh Sidhu — Software Engineering" />
+    <meta property="og:description" content="Projects, experience and engineering work from Fredericton, Canada." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <script>
+      const root = document.documentElement
+      root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      try {
+        const saved = localStorage.getItem('theme')
+        if (saved === 'light' || saved === 'dark') root.dataset.theme = saved
+      } catch { /* Keep the system theme when storage is unavailable. */ }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,17 +1,14 @@
 :root {
-  /* Colors */
-  --color-bg: #f8f9fc;
-  --color-surface: #ffffff;
-  --color-primary: #7a62d1;
-  --color-text: #20233a;
-  --color-muted: #565c70;
-  --color-border: #e1e4ee;
+  color-scheme: light;
+  --color-bg: #fafaff;
+  --color-surface: #fff;
+  --color-primary: #684bd8;
+  --color-text: #191b38;
+  --color-muted: #535873;
+  --color-border: #e2e3f1;
 
-  /* Typography */
-  --font-primary: system-ui, sans-serif;
-  --font-mono: monospace;
-
-  /* Spacing */
+  --font-primary: 'DM Sans Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', monospace;
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
@@ -20,32 +17,27 @@
   --space-2xl: 48px;
   --space-3xl: 64px;
   --space-4xl: 96px;
-
-  /* Border radius */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-full: 999px;
-
-  /* Layout */
-  --container-width: 1200px;
-
-  /* Transitions */
+  --container-width: 1180px;
   --transition-fast: 0.2s ease;
   --transition-normal: 0.3s ease;
-
-  /* Header */
---header-height: 76px;
-
-/* Z-index */
---z-header: 100;
---z-modal: 1000;
+  --header-height: 78px;
+  --z-header: 100;
 }
+
 [data-theme="dark"] {
-  --color-bg: #141625;
-  --color-surface: #1e2235;
-  --color-primary: #b6a4ff;
-  --color-text: #f4f3ff;
-  --color-muted: #b9bed2;
-  --color-border: #353a50;
+  color-scheme: dark;
+  --color-bg: #111222;
+  --color-surface: #1b1d32;
+  --color-primary: #b9a7ff;
+  --color-text: #f5f4ff;
+  --color-muted: #bbc0d8;
+  --color-border: #353954;
+}
+
+@media (max-width: 960px) {
+  :root { --header-height: 68px; }
 }
