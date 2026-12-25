@@ -1,0 +1,12 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 2rem;
+  color: var(--color-muted);
+  font-size: .93rem;
+}
+.footer a { display: inline-flex; align-items: center; gap: .55rem; font-weight: 600; }
+.footer a:hover { color: var(--color-primary); }
