@@ -4,7 +4,7 @@ A single-page React portfolio built with Vite and CSS Modules. Fonts, icons and 
 
 ## Local development
 
-Use Node 22.20 or newer in the Node 22 series, the environment used for this build.
+
 
 ```sh
 npm ci
@@ -21,5 +21,7 @@ npm run dev
 - Theme colors and spacing live in `src/styles/tokens.css`. The browser stores a visitor's theme choice locally.
 
 ## Production
+
+The build generates `robots.txt` and `sitemap.xml` for https://paramveersidhu.com/ and its summary page. To change the domain, set `VITE_SITE_URL` to the new site root in your build environment or in `.env.local`. Update `public/summary.html` when selected projects or profile details change.
 
 Run `npm run build`, then `npm run preview` to inspect the production output. Test both themes, the mobile menu, anchor links and project dialogs at desktop and phone widths. The static build is in `dist/` and assumes the site is served at the domain root. Set Vite’s base path before hosting in a subdirectory.
